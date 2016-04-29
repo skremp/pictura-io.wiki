@@ -103,3 +103,25 @@ public final class Handler extends URLStreamHandler {
     }
 }
 ```
+
+**Registration**
+
+Now, we can register our custom Amazon S3 resource locator as described in the PicturaIO Image Servlet API Reference, like:
+
+```xml
+<web-app ...>
+...
+    <servlet>
+        ...
+        <init-param>
+            <param-name>resourceLocators</param-name>
+            <param-value>
+                io.pictura.servlet.s3.S3ResourceLocator,
+                io.pictura.servlet.HttpResourceLocator,
+                io.pictura.servlet.FileResourceLocator
+            </param-value>
+        </init-param>
+    </servlet>
+...
+</web-app>
+```

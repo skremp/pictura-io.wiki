@@ -24,9 +24,11 @@ public class S3ResourceLocator implements ResourceLocator {
     static {
         String pkgs = System.getProperty("java.protocol.handler.pkgs");
         if (pkgs == null || pkgs.isEmpty()) {
-            System.setProperty("java.protocol.handler.pkgs", "io.pictura.net.protocol");
+            System.setProperty("java.protocol.handler.pkgs", 
+                "io.pictura.net.protocol");
         } else if (!pkgs.contains("io.pictura.net.protocol")) {
-            System.setProperty("java.protocol.handler.pkgs", pkgs + "|io.pictura.net.protocol");
+            System.setProperty("java.protocol.handler.pkgs", 
+                pkgs + "|io.pictura.net.protocol");
         }
     }
 
@@ -35,7 +37,8 @@ public class S3ResourceLocator implements ResourceLocator {
         if (path != null && !path.isEmpty()) {
             String str = path.toLowerCase(Locale.ENGLISH);
             if (str.startsWith("s3://") && str.length() > 5) {
-                return new URL("s3://" + ACCESS_KEY + ":" + SECRET_KEY + "@" + BUCKET + "/" + path.substring(5));
+                return new URL("s3://" + ACCESS_KEY + ":" + SECRET_KEY + 
+                    "@" + BUCKET + "/" + path.substring(5));
             }
         }
         return null;
@@ -85,15 +88,15 @@ public final class Handler extends URLStreamHandler {
                 String key = url.getPath().substring(1);
 
                 InputStream is = null;
-                
                 try {
-                    RestS3Service s3Service = new RestS3Service(new AWSCredentials(accessKey, secretKey));
-                    S3Object s3obj = s3Service.getObject(new S3Bucket(bucket), key);
+                    RestS3Service s3Service = new RestS3Service(
+                        new AWSCredentials(accessKey, secretKey));
+                    S3Object s3obj = s3Service.getObject(
+                        new S3Bucket(bucket), key);
                     is = s3obj.getDataInputStream();
                 } catch (S3ServiceException e) {
                     throw new IOException(e);
-                }
-                
+                }                
                 return is;
             }
 

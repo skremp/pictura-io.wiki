@@ -1,5 +1,3 @@
-# Amazon S3 Resource Locator Example
-
 As of **PicturaIO 1.1.2** it is possible to connect to an existing **Amazon S3** bucket with its own credentials with a custom resource locator.
 
 **S3 Resource Locator**

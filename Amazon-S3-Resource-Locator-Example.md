@@ -1,6 +1,6 @@
-As of **PicturaIO 1.1.2** it is possible to connect to an existing **Amazon S3** bucket with its own credentials with a custom resource locator.
+As of **PicturaIO 1.1.2** it is possible to connect to an existing **Amazon S3** bucket with its own credentials and a custom resource locator. To handle this, we have to provide a `S3ResourceLocator` which will convert a requested image resource path to an `java.net.URL` object and a `java.net.URLStreamHandler` to handle the new URL protocol `s3`. If this is done, the `io.pictura.servlet.ImageRequestProcessor` can reading files from Amazon S3 directly in a `java.net.URL` object without any change or modification of the core request processor.
 
-**S3 Resource Locator**
+## S3 Resource Locator
 
 Our own `io.pictura.servlet.ResourceLocator` to create a valid `java.net.URL` object from a requested resource (source image) path.
 
@@ -38,7 +38,7 @@ public class S3ResourceLocator implements ResourceLocator {
             String str = path.toLowerCase(Locale.ENGLISH);
             if (str.startsWith("s3://") && str.length() > 5) {
                 return new URL("s3://" + ACCESS_KEY + ":" + SECRET_KEY + 
-                    "@" + BUCKET + "/" + path.substring(5));
+                    "@" + BUCKET + ".s3.amazonaws.com/" + path.substring(5));
             }
         }
         return null;
@@ -46,7 +46,7 @@ public class S3ResourceLocator implements ResourceLocator {
 }
 ```
 
-**S3 Handler Class**
+## S3 Handler Class
 
 A custom `java.net.URLStreamHandler` to handle connections to Amazon S3 URL's so we are able to reading files from Amazon S3 directly in a `java.net.URL` object.
 
@@ -107,7 +107,7 @@ public final class Handler extends URLStreamHandler {
 }
 ```
 
-**Registration**
+## Resource Locator Registration
 
 Now, we can register our custom Amazon S3 resource locator as described in the PicturaIO Image Servlet API Reference, like:
 
